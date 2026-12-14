@@ -38,9 +38,9 @@ The red square and the peak both select **“build and test”**. Latest, peak, 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>
 
-The model also receives conversation context and tool results. One answer can take several model calls. Token Heatmap adds input, output and reasoning across those steps, including the final response.
+The model also receives conversation context and tool results. One answer can take several model calls. Token Heatmap adds input, output, reasoning and cache reads and writes across those steps, including the final response.
 
-Reasoning tokens are included. Cache reads and writes are excluded by default. To include them, set `includeCache: true` in the plugin options in `opencode.json(c)`. Failed, interrupted and unfinished turns are skipped. These are token counts, not billing estimates.
+These four fields match the total that OpenCode reports. Failed, interrupted and unfinished turns are skipped. These are token counts, not billing estimates.
 
 </details>
 
