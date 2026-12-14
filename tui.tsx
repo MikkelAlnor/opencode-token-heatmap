@@ -23,7 +23,7 @@ export default Plugin.define({
                 data: all.slice(0, end).reverse(),
                 cursor: { next: end > 0 && messages.more(sessionID) ? all.length : null },
               }
-            })
+            }, context.options?.includeCache === true)
             if (!questions.length) return
             const counts = questions.map(q => q.input + q.output + q.reasoning + q.cache)
             const total = counts.reduce((a, b) => a + b, 0)
@@ -94,7 +94,7 @@ export default Plugin.define({
                   <text fg={color(counts[selected()] / max)}>{`${format(counts[selected()])} tokens`}</text>
                 </box>
                 <text maxHeight={6} truncate>{current().text}</text>
-                <text>{`In ${format(current().input)} · Out ${format(current().output)} · R ${format(current().reasoning)} · Cache ${format(current().cache)}`}</text>
+                <text>{`In ${format(current().input)} · Out ${format(current().output)} · R ${format(current().reasoning)}${context.options?.includeCache === true ? ` · Cache ${format(current().cache)}` : ""}`}</text>
               </box>
               <box width={36} flexDirection="column" marginTop={1}>
                 <text>{`Latest  ${stat(counts[last])}    Peak  ${stat(peak)}`}</text>

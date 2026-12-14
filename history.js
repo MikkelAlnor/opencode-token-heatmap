@@ -1,5 +1,5 @@
 // Read newest first so long sessions only need enough pages for 30 answers.
-export async function history(page) {
+export async function history(page, includeCache = false) {
   const questions = []
   let cursor, usage
   do {
@@ -11,7 +11,7 @@ export async function history(page) {
         usage.input += message.tokens.input
         usage.output += message.tokens.output
         usage.reasoning += message.tokens.reasoning ?? 0
-        usage.cache += (message.tokens.cache?.read ?? 0) + (message.tokens.cache?.write ?? 0)
+        if (includeCache) usage.cache += (message.tokens.cache?.read ?? 0) + (message.tokens.cache?.write ?? 0)
       } else if (message.type === "user") {
         if (usage && usage.input + usage.output + usage.reasoning + usage.cache > 0) {
           questions.push({ ...usage, text: message.text.replace(/\s+/g, " ").trim() || "Attachment" })
