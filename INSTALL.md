@@ -2,6 +2,19 @@
 
 Use OpenCode V2 in a terminal that supports Unicode Braille characters and true colour. Choose one installation method.
 
+By default, the heatmap counts input + output + reasoning tokens. To also count cache reads and writes, add the plugin with this option in `opencode.json` or `opencode.jsonc`:
+
+```json
+{
+  "plugins": [{
+    "package": "github:MikkelAlnor/opencode-token-heatmap",
+    "options": { "includeCache": true }
+  }]
+}
+```
+
+For a local installation, add the same `options` object to the plugin's path entry.
+
 ## GitHub package
 
 ```sh

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { chart, color, history, scale } from "./history.js"
 
 const user = { type: "user", text: "First" }
-const step = { type: "assistant", tokens: { input: 100, output: 20, cache: { read: 500 } } }
+const step = { type: "assistant", tokens: { input: 100, output: 20, reasoning: 5, cache: { read: 500, write: 10 } } }
 const done = { type: "idle", outcome: "succeeded" }
 const pages = [
   [step, user, done, step],
@@ -11,12 +11,17 @@ const pages = [
 assert.deepEqual(await history(async (cursor = 0) => ({
   data: pages[cursor], cursor: { next: cursor === 0 ? 1 : null },
 })), [
-  { text: "First", input: 100, output: 20 },
-  { text: "Second question", input: 200, output: 40 },
+  { text: "First", input: 100, output: 20, reasoning: 5, cache: 0 },
+  { text: "Second question", input: 200, output: 40, reasoning: 10, cache: 0 },
 ])
+assert.deepEqual((await history(async () => ({
+  data: [done, step, user], cursor: {},
+}), true))[0], {
+  text: "First", input: 100, output: 20, reasoning: 5, cache: 510,
+})
 const data = Array.from({ length: 31 }, (_, input) =>
   [done, { type: "assistant", tokens: { input, output: 1 } }, user]).flat()
-assert.deepEqual((await history(async () => ({ data, cursor: {} }))).map(q => q.input + q.output),
+assert.deepEqual((await history(async () => ({ data, cursor: {} }))).map(q => q.input + q.output + q.reasoning),
   Array.from({ length: 30 }, (_, i) => 30 - i))
 assert.equal(scale(23651), 25000)
 assert.equal(new Set(Array.from({ length: 101 }, (_, i) => color(i / 100))).size, 101)
