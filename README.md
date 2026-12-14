@@ -21,42 +21,18 @@ Open a session with a completed answer and expand the sidebar. Look for **Tokens
 
 Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
 
-## What made that spike?
+<img src="docs/walkthrough.png" width="100%" alt="Select the fourth square or the matching peak to inspect “build and test”. Its 17,968 input and 5,683 output tokens totalled 23,651, or 5.4 times the session average. Use the arrows to compare prompts.">
 
-<table>
-<tr>
-<td width="46%" valign="middle">
-<img src="docs/sidebar.png" width="380" alt="Token Heatmap sidebar showing 22 questions. The red fourth square and the highlighted peak both select the prompt “build and test”.">
-</td>
-<td valign="middle">
+<details>
+<summary><strong>How do I read the heatmap and chart?</strong></summary>
 
-### 01 &nbsp; Find the outlier
+- **Heatmap:** Read left to right, then down. Green means low usage, yellow marks the midpoint and red marks the top of the numbered scale.
+- **Trend:** Each shaded column selects a question. The dots trace the trend from oldest to latest.
+- **Summary:** Latest, peak, average and total cover the displayed questions. The scale adjusts as the window changes.
 
-Each square is one question. In this session, the fourth square is red. Select it or click the matching peak on the chart.
+[Read the example in the user guide →](docs/token-heatmap.md)
 
-### 02 &nbsp; Inspect the prompt
-
-The prompt was just **“build and test”**. Across multiple model calls, it used:
-
-| Input | Output | Total |
-| ---: | ---: | ---: |
-| 17,968 | 5,683 | **23,651** |
-
-### 03 &nbsp; Compare questions
-
-Use **‹** and **›** to move between prompts. The peak used more than five times the average of **4,356 tokens** per question.
-
-</td>
-</tr>
-</table>
-
-## Reading the numbers
-
-| View | What it tells you |
-| :--- | :--- |
-| **Heatmap** | Read left to right, then down. Green means low usage, yellow marks the midpoint and red marks the top of the numbered scale. |
-| **Trend** | Each shaded column selects a question. The dots trace the trend from oldest to latest. |
-| **Summary** | Latest, peak, average and total cover the displayed questions. The scale adjusts as the window changes. |
+</details>
 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>
