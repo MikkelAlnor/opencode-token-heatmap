@@ -29,17 +29,9 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 
 ### What you are looking at
 
-**01 · Spot a spike.** Each square is one completed question. In this session the fourth square is red: it is the largest of the 22 questions. Green means low usage, yellow marks the midpoint and red marks the top of the numbered scale.
+<img src="docs/walkthrough.png" width="100%" alt="The walkthrough: select “build and test” from the fourth square or the matching peak. Its 17,968 input and 5,683 output tokens totalled 23,651, or 5.4 times the session average. Use the arrows to compare prompts.">
 
-**02 · Inspect the prompt.** The red square and the peak on the chart both select **“build and test”**. Across several model calls it used:
-
-| Input | Output | Total |
-| ---: | ---: | ---: |
-| 17,968 | 5,683 | **23,651** |
-
-**03 · Compare questions.** Use **‹** and **›** to move between prompts. This peak used 5.4 times the session average of **4,356 tokens**. The shaded column and the highlighted square always mark the selected question.
-
-Latest, peak, average and total describe the questions in the window, not the selected one. The window holds the last 30 questions, and the scale adjusts when the window changes.
+The red square and the peak both select **“build and test”**. Latest, peak, average and total describe the questions in the window, not the selected one. The window holds the last 30 questions, and the scale adjusts when the window changes.
 
 [Read the full example in the user guide →](docs/token-heatmap.md)
 
