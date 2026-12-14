@@ -1,0 +1,14 @@
+{
+  "name": "opencode-token-heatmap",
+  "version": "1.0.0",
+  "description": "Explore token usage per question in the OpenCode terminal sidebar.",
+  "license": "MIT",
+  "repository": "github:MikkelAlnor/opencode-token-heatmap",
+  "files": ["index.ts", "tui.tsx", "history.js"],
+  "scripts": { "test": "node --test history.test.js" },
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.tsx"
+  }
+}
