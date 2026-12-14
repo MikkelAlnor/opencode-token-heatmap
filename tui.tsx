@@ -93,7 +93,7 @@ export default Plugin.define({
                   </box>
                   <text fg={color(counts[selected()] / max)}>{`${format(counts[selected()])} tokens`}</text>
                 </box>
-                <text maxHeight={2} truncate>{current().text}</text>
+                <text maxHeight={6} truncate>{current().text}</text>
                 <text>{`In ${format(current().input)}  ·  Out ${format(current().output)}`}</text>
               </box>
               <box width={36} flexDirection="column" marginTop={1}>
