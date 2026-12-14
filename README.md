@@ -29,7 +29,7 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 
 ### What you are looking at
 
-<img src="docs/walkthrough.png" width="100%" alt="The walkthrough: select “build and test” from the fourth square or the matching peak. Its 17,968 input and 5,683 output tokens totalled 23,651, or 5.4 times the session average. Use the arrows to compare prompts.">
+<img src="docs/walkthrough.png" width="100%" alt="Walkthrough. 01 Find the outlier: select the fourth square or the matching peak. 02 Inspect the prompt: “build and test” used 17,968 input and 5,683 output tokens, 23,651 in total. 03 Compare questions with the arrows. The peak was 5.4 times the average.">
 
 The red square and the peak both select **“build and test”**. Latest, peak, average and total describe the questions in the window, not the selected one. The window holds the last 30 questions, and the scale adjusts when the window changes.
 
