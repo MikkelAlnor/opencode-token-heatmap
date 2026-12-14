@@ -21,18 +21,27 @@ Open a session with a completed answer and expand the sidebar. Look for **Tokens
 
 Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
 
-<img src="docs/walkthrough.png" width="100%" alt="Select the fourth square or the matching peak to inspect “build and test”. Its 17,968 input and 5,683 output tokens totalled 23,651, or 5.4 times the session average. Use the arrows to compare prompts.">
+## Plugin preview · OpenCode sidebar
 
-<details>
-<summary><strong>How do I read the heatmap and chart?</strong></summary>
+<p align="center">
+  <img src="docs/sidebar.png" width="320" alt="The plugin in the OpenCode sidebar: a heatmap, a token trend graph and the selected question “build and test” with 17,968 input and 5,683 output tokens.">
+</p>
 
-- **Heatmap:** Read left to right, then down. Green means low usage, yellow marks the midpoint and red marks the top of the numbered scale.
-- **Trend:** Each shaded column selects a question. The dots trace the trend from oldest to latest.
-- **Summary:** Latest, peak, average and total cover the displayed questions. The scale adjusts as the window changes.
+### What you are looking at
 
-[Read the example in the user guide →](docs/token-heatmap.md)
+**01 · Spot a spike.** Each square is one completed question. In this session the fourth square is red: it is the largest of the 22 questions. Green means low usage, yellow marks the midpoint and red marks the top of the numbered scale.
 
-</details>
+**02 · Inspect the prompt.** The red square and the peak on the chart both select **“build and test”**. Across several model calls it used:
+
+| Input | Output | Total |
+| ---: | ---: | ---: |
+| 17,968 | 5,683 | **23,651** |
+
+**03 · Compare questions.** Use **‹** and **›** to move between prompts. This peak used 5.4 times the session average of **4,356 tokens**. The shaded column and the highlighted square always mark the selected question.
+
+Latest, peak, average and total describe the questions in the window, not the selected one. The window holds the last 30 questions, and the scale adjusts when the window changes.
+
+[Read the full example in the user guide →](docs/token-heatmap.md)
 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>
