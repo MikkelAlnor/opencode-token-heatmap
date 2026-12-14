@@ -9,7 +9,7 @@
   <a href="https://github.com/MikkelAlnor/opencode-token-heatmap/issues">Report an issue</a>
 </p>
 
-**Token Heatmap** shows the last 30 completed questions in your OpenCode terminal sidebar. Click a spike to see which prompt caused it and how many tokens went into the model versus how many came back.
+**Token Heatmap is a sidebar plugin for the OpenCode terminal.** It shows how many tokens each of your last 30 questions and answers used. Click a square or a chart column to see the prompt and its input and output counts.
 
 ## Quick start
 
@@ -20,6 +20,8 @@ opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 Open a session with a completed answer and expand the sidebar. Look for **Tokens per question**. If it’s missing, run `/reload`.
 
 Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
+
+## Plugin preview · OpenCode sidebar
 
 <img src="docs/walkthrough.png" width="100%" alt="Select the fourth square or the matching peak to inspect “build and test”. Its 17,968 input and 5,683 output tokens totalled 23,651, or 5.4 times the session average. Use the arrows to compare prompts.">
 
