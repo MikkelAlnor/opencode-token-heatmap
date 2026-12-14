@@ -41,7 +41,7 @@ export default Plugin.define({
         return <box flexDirection="column" marginBottom={1}>
           <text fg={context.theme.text.base}><b>Tokens per question</b></text>
           <Show when={stats()} keyed fallback={
-            <text>{stats.loading ? "Loading…" : stats() === null ? "History unavailable" : "No completed answers"}</text>
+            <text fg={context.theme.text.base}>{stats.loading ? "Loading…" : stats() === null ? "History unavailable" : "No completed answers"}</text>
           }>{({ questions, counts, total, peak, max, lines, columns }) => {
             const last = counts.length - 1
             const [selected, select] = createSignal(last)
@@ -60,9 +60,9 @@ export default Plugin.define({
                 }</For>
               </box>
               <box width={30} flexDirection="row" justifyContent="space-between">
-                <text width={6}>0</text>
-                <text>{compact.format(max / 2)}</text>
-                <text>{compact.format(max).padStart(6)}</text>
+                <text fg={context.theme.text.base} width={6}>0</text>
+                <text fg={context.theme.text.base}>{compact.format(max / 2)}</text>
+                <text fg={context.theme.text.base}>{compact.format(max).padStart(6)}</text>
               </box>
               <box flexDirection="column" marginTop={1}>
                 <For each={lines}>{(line, i) =>
@@ -74,31 +74,31 @@ export default Plugin.define({
                           bg={columns[col()] === selected() ? "#657387" : columns[col()] % 2 ? "#292d33" : "#393e46"}>{dot}</text>
                       }</For>
                     </box>
-                    <text>{i() % 2 ? "│" : `┤ ${compact.format(max * (1 - i() / 6))}`}</text>
+                    <text fg={context.theme.text.base}>{i() % 2 ? "│" : `┤ ${compact.format(max * (1 - i() / 6))}`}</text>
                   </box>
                 }</For>
-                <text>{"─".repeat(30) + "┘ 0"}</text>
+                <text fg={context.theme.text.base}>{"─".repeat(30) + "┘ 0"}</text>
                 <box width={30} flexDirection="row" justifyContent="space-between">
-                  <text width={6}>{counts.length > 1 ? "Oldest" : ""}</text>
-                  <text>{counts.length === 1 ? "1 question" : `${counts.length} questions`}</text>
-                  <text>Latest</text>
+                  <text fg={context.theme.text.base} width={6}>{counts.length > 1 ? "Oldest" : ""}</text>
+                  <text fg={context.theme.text.base}>{counts.length === 1 ? "1 question" : `${counts.length} questions`}</text>
+                  <text fg={context.theme.text.base}>Latest</text>
                 </box>
               </box>
               <box width={36} flexDirection="column" marginTop={1}>
                 <box flexDirection="row" justifyContent="space-between">
                   <box flexDirection="row">
-                    <text onMouseDown={() => select(Math.max(0, selected() - 1))}>{selected() ? "‹ " : "  "}</text>
-                    <text><b>{`Q${selected() + 1} of ${counts.length}`}</b></text>
-                    <text onMouseDown={() => select(Math.min(last, selected() + 1))}>{selected() < last ? " ›" : "  "}</text>
+                    <text fg={context.theme.text.base} onMouseDown={() => select(Math.max(0, selected() - 1))}>{selected() ? "‹ " : "  "}</text>
+                    <text fg={context.theme.text.base}><b>{`Q${selected() + 1} of ${counts.length}`}</b></text>
+                    <text fg={context.theme.text.base} onMouseDown={() => select(Math.min(last, selected() + 1))}>{selected() < last ? " ›" : "  "}</text>
                   </box>
                   <text fg={color(counts[selected()] / max)}>{`${format(counts[selected()])} tokens`}</text>
                 </box>
-                <text maxHeight={6} truncate>{current().text}</text>
-                <text>{`In ${format(current().input)} · Out ${format(current().output)} · R ${format(current().reasoning)}${context.options?.includeCache === true ? ` · Cache ${format(current().cache)}` : ""}`}</text>
+                <text fg={context.theme.text.base} maxHeight={6} truncate>{current().text}</text>
+                <text fg={context.theme.text.base}>{`In ${format(current().input)} · Out ${format(current().output)} · R ${format(current().reasoning)}${context.options?.includeCache === true ? ` · Cache ${format(current().cache)}` : ""}`}</text>
               </box>
               <box width={36} flexDirection="column" marginTop={1}>
-                <text>{`Latest  ${stat(counts[last])}    Peak  ${stat(peak)}`}</text>
-                <text>{`Average ${stat(Math.round(total / counts.length))}    Total ${stat(total)}`}</text>
+                  <text fg={context.theme.text.base}>{`Latest  ${stat(counts[last])}    Peak  ${stat(peak)}`}</text>
+                  <text fg={context.theme.text.base}>{`Average ${stat(Math.round(total / counts.length))}    Total ${stat(total)}`}</text>
               </box>
             </box>
           )}}</Show>
