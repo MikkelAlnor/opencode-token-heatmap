@@ -97,27 +97,21 @@
     </g>
     <text x="151" y="92">Tokens</text>
     <text x="342" y="115">10K</text><text x="342" y="171">5K</text><text x="342" y="229">0</text>
-    <g stroke-width="8">
-      <path stroke="#72cf8b" d="M33 226v-6 M93 226v-6 M133 226v-6 M173 226v-6"/>
-      <path stroke="#86d37f" d="M43 226v-9 M163 226v-9 M243 226v-9"/>
-      <path stroke="#9bd77a" d="M53 226v-12 M283 226v-12"/>
-      <path stroke="#fbd123" d="M63 226v-84"/>
-      <path stroke="#5ecb94" d="M73 226v-3 M113 226v-3 M303 226v-3"/>
-      <path stroke="#f8d52d" d="M83 226v-72 M143 226v-72"/>
-      <path stroke="#eee24c" d="M323 226v-36"/>
-      <path stroke="#ffcd19" d="M103 226v-96"/>
-      <path stroke="#ff5656" d="M123 226v-120"/>
-      <path stroke="#ff9238" d="M153 226v-108"/>
-      <path stroke="#72cf8b" d="M183 226v-6"/>
-      <path stroke="#f3dc3d" d="M193 226v-54 M313 226v-54"/>
-      <path stroke="#fdcf1e" d="M203 226v-90"/>
-      <path stroke="#c3de68" d="M213 226v-18"/>
-      <path stroke="#ff7447" d="M223 226v-114"/>
-      <path stroke="#fad328" d="M233 226v-78 M293 226v-78"/>
-      <path stroke="#ffaf28" d="M253 226v-102"/>
-      <path stroke="#f7d732" d="M263 226v-66"/>
-      <path stroke="#ff9237" d="M273 226v-108"/>
-    </g>
+    <defs>
+      <linearGradient id="usage" gradientUnits="userSpaceOnUse" x1="0" y1="226" x2="0" y2="106">
+        <stop offset="0" stop-color="#4ac79d"/>
+        <stop offset=".45" stop-color="#ebe656"/>
+        <stop offset=".75" stop-color="#ffb632"/>
+        <stop offset="1" stop-color="#ff5656"/>
+      </linearGradient>
+    </defs>
+    <path stroke="url(#usage)" stroke-width="8" d="
+      M33 226v-6 M43 226v-9 M53 226v-12 M63 226v-84 M73 226v-3
+      M83 226v-72 M93 226v-6 M103 226v-96 M113 226v-3 M123 226v-120
+      M133 226v-6 M143 226v-72 M153 226v-108 M163 226v-9 M173 226v-6
+      M183 226v-6 M193 226v-54 M203 226v-90 M213 226v-18 M223 226v-114
+      M233 226v-78 M243 226v-9 M253 226v-102 M263 226v-66 M273 226v-108
+      M283 226v-12 M293 226v-78 M303 226v-3 M313 226v-54 M323 226v-36"/>
     <text x="123" y="245" text-anchor="middle">▲</text>
     <text x="178" y="270" text-anchor="middle">‹ Q10/30 › · 10,000 tokens</text>
     <text x="32" y="305">Who gave the cat admin rights?</text>
