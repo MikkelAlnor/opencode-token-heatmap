@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { chart, color, history, scale } from "./history.js"
+import { stack, color, history, scale } from "./history.js"
 
 const user = { type: "user", text: "First" }
 const step = { type: "assistant", tokens: { input: 100, output: 20, reasoning: 5, cache: { read: 500, write: 10 } } }
@@ -24,21 +24,11 @@ const data = Array.from({ length: 31 }, (_, input) =>
 assert.deepEqual((await history(async () => ({ data, cursor: {} }))).map(q => q.input + q.output + q.reasoning),
   Array.from({ length: 30 }, (_, i) => 30 - i))
 assert.equal(scale(23651), 25000)
+assert.equal(scale(2377), 2500)
+assert.equal(scale(800), 1000)
 assert.equal(new Set(Array.from({ length: 101 }, (_, i) => color(i / 100))).size, 101)
-assert.equal(chart([100], 100).lines[0].trim(), "⠈")
-assert.equal(chart([100, 100], 100).lines[0], "⠉".repeat(30))
-const { lines: line } = chart([0, 100, 0], 100)
-for (let n = 1; n <= 30; n++) {
-  const { columns } = chart(Array(n).fill(50), 100)
-  assert.equal(columns.length, 30)
-  assert.deepEqual([...new Set(columns)], Array.from({ length: n }, (_, i) => i))
-  for (let i = 0; i < n; i++) {
-    const values = Array(n).fill(0)
-    values[i] = 100
-    const peak = chart(values, 100).lines[0].search(/[⠁-⣿]/)
-    assert.equal(columns[peak], i)
-  }
-}
-assert(line[5].charCodeAt(0) & 64)
-assert(line[5].charCodeAt(29) & 128)
-assert(line.every(row => row.length === 30 && row.trim()))
+const parts = ["input", "output", "reasoning", "cache"]
+assert.deepEqual(stack({input: 60, output: 20, reasoning: 10, cache: 10}, parts, 100, 10),
+  ["cache", "reasoning", "output", "output", ...Array(6).fill("input")])
+const rounded = stack({input: 2, output: 1, reasoning: 0, cache: 0}, parts, 3, 7)
+assert.deepEqual(rounded, [...Array(2).fill("output"), ...Array(5).fill("input")])

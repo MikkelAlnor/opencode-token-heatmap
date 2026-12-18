@@ -25,39 +25,30 @@ export async function history(page, includeCache = false) {
   return questions.reverse()
 }
 
+// Round up to 1, 2, 2.5 or 5 times a power of ten so axis labels stay clean.
 export function scale(peak) {
-  const step = 10 ** Math.floor(Math.log10(peak)) / 2
-  return Math.max(2, Math.ceil(peak / step) * step)
+  const base = 10 ** Math.floor(Math.log10(Math.max(2, peak)))
+  const step = [1, 2, 2.5, 5].find(m => peak <= m * base) ?? 10
+  return step * base
 }
 
 export function color(fraction) {
-  const [start, end] = fraction < 0.5
-    ? [[74, 199, 157], [255, 207, 86]]
-    : [[255, 207, 86], [255, 86, 86]]
-  const t = fraction < 0.5 ? fraction * 2 : fraction * 2 - 1
+  const [start, end, t] = fraction < 0.2
+    ? [[74, 199, 157], [235, 230, 86], fraction / 0.2]
+    : fraction < 0.8
+      ? [[235, 230, 86], [255, 205, 25], (fraction - 0.2) / 0.6]
+      : [[255, 205, 25], [255, 86, 86], (fraction - 0.8) / 0.2]
   return "#" + start.map((v, i) => Math.round(v + (end[i] - v) * t).toString(16)).join("")
 }
 
-// Each braille cell has two columns of four dots. Join adjacent questions
-// at dot resolution so even steep changes form a continuous line.
-export function chart(counts, max) {
-  const rows = Array.from({ length: 6 }, () => Array(30).fill(0))
-  const dots = [[1, 2, 4, 64], [8, 16, 32, 128]]
-  const x = i => counts.length === 1 ? 59 : Math.round(59 * i / (counts.length - 1))
-  const y = n => Math.round(23 * (1 - n / max))
-  counts.forEach((n, i) => {
-    const prev = Math.max(0, i - 1)
-    const left = x(prev), top = y(counts[prev])
-    const dx = x(i) - left, dy = y(n) - top
-    const steps = Math.max(1, dx, Math.abs(dy))
-    for (let j = 0; j <= steps; j++) {
-      const col = left + Math.round(dx * j / steps)
-      const row = top + Math.round(dy * j / steps)
-      rows[row >> 2][col >> 1] |= dots[col % 2][row % 4]
-    }
-  })
-  const lines = rows.map(row => row.map(bits => bits ? String.fromCharCode(0x2800 + bits) : " ").join(""))
-  // Every terminal column belongs to the nearest question.
-  const columns = Array.from({ length: 30 }, (_, col) => Math.round((2 * col + 0.5) * (counts.length - 1) / 59))
-  return { lines, columns }
+// Round cumulative boundaries so the segments fill the bar exactly.
+export function stack(question, parts, total, height) {
+  const rows = []
+  let sum = 0
+  for (const part of parts) {
+    sum += question[part]
+    const end = Math.round(height * sum / total)
+    while (rows.length < end) rows.push(part)
+  }
+  return rows.reverse()
 }
