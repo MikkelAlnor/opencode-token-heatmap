@@ -9,7 +9,7 @@
   <a href="https://github.com/MikkelAlnor/opencode-token-heatmap/issues">Report an issue</a>
 </p>
 
-**Token Heatmap** shows the last 30 completed questions in your OpenCode terminal sidebar. Click a spike to see which prompt caused it and how many tokens went into the model versus how many came back.
+**Token Heatmap** shows token use for your last 30 completed questions in the OpenCode sidebar. Click a bar to see the prompt and its token count. Expand **Distribution of I,O,R** to compare how much each answer used for input, output and reasoning.
 
 ## Quick start
 
@@ -17,23 +17,21 @@
 opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 ```
 
-Open a session with a completed answer and expand the sidebar. Look for **Tokens per question**. If it’s missing, run `/reload`.
+Open a session with a completed answer and show the sidebar. Look for **Peak**, **Last** and **Avg** above the heatmap. If the panel is missing, run `/reload`.
 
 Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
 
-## Plugin preview · OpenCode sidebar
+## Read the sidebar
 
 <p align="center">
-  <img src="docs/sidebar.png" width="320" alt="The plugin in the OpenCode sidebar: a heatmap, a token trend graph and the selected question “build and test” with 17,968 input and 5,683 output tokens.">
+  <img src="docs/sidebar-example.svg" width="380" alt="Illustrated example: question 3 of 4 used 10,000 tokens. The lower chart shows 60% input, 20% output and 20% reasoning.">
 </p>
 
-### What you are looking at
+1. **Find a spike.** In this example, the third bar reaches 10,000 tokens, twice the average. Select the bar or its heatmap square.
+2. **Inspect the question.** “Build and test” used 6,000 input, 2,000 output and 2,000 reasoning tokens. Use **‹** and **›** to compare nearby questions.
+3. **Compare proportions.** The lower bars all have the same height. Read the third bar to see that input accounted for 60% of the total.
 
-<img src="docs/walkthrough.png" width="100%" alt="Walkthrough. 01 Find the outlier: select the fourth square or the matching peak. 02 Inspect the prompt: “build and test” used 17,968 input and 5,683 output tokens, 23,651 in total. 03 Compare questions with the arrows. The peak was 5.4 times the average.">
-
-The red square and the peak both select **“build and test”**. Latest, peak, average and total describe the questions in the window, not the selected one. The window holds the last 30 questions, and the scale adjusts when the window changes.
-
-[Read the full example in the user guide →](docs/token-heatmap.md)
+[Learn how the charts scale and what the counts include →](docs/token-heatmap.md)
 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>

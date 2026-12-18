@@ -5,46 +5,70 @@
 session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![The sidebar with question 4 selected](sidebar.png)
+![Sidebar example with question 3 of 4 selected and the distribution
+chart open](sidebar-example.svg)
 
 ## Find a question
 
 1.  Select a heatmap square. Read the squares from left to right, then
     move to the next row.
-2.  Select a chart column to inspect the nearest question. The shaded
-    band marks your selection. The dots between questions show the
-    trend, not extra model calls.
+2.  Click a bar in either chart to select the same question. The
+    triangle below the **Tokens** chart marks the selection.
 3.  Use **‹** and **›** beside the question number to move one question
     at a time.
 
-The selected question shows a short prompt preview and exact input,
-output and total counts. Question numbers refer to the displayed window.
-They change as older questions leave the window.
+**Q3/4** means the third of four displayed questions. The number beside
+it is the selected question’s total. The box below shows the prompt. The
+coloured labels show counts for each nonzero token type. Question
+numbers change as older questions leave the window.
 
 ## Read the scale
 
-Green means lower usage, yellow marks the midpoint and red marks the top
-of the scale. The numbers under the colour strip give the scale for this
-window. The upper limit rounds up from the largest total. Colours can
-change when the peak changes.
+**Peak** is the largest total, **Last** is the newest total and **Avg**
+is the mean across the displayed questions. Selecting a different
+question does not change these values.
 
-The vertical axis shows tokens. **K** means thousands and **M** means
-millions. Use the selected question for exact numbers.
+The upper chart shows total tokens per question. Green indicates lower
+usage, yellow is intermediate and red is near the top of the scale. The
+scale rounds up from the peak, so colours can change when the window
+changes.
+
+The right axis shows tokens. **K** means thousands and **M** means
+millions. When the peak exceeds 2.5 times the average, **Square root ·
+Tokens** appears. This scale makes smaller bars easier to see. A bar
+halfway up the chart then represents about a quarter of the axis
+maximum.
+
+## Compare token types
+
+Expand **Distribution of I,O,R** below the coloured counts. Each bar
+represents 100% of one question. It lines up with the same question in
+the upper chart. Read the segments from bottom to top:
+
+- **I** (blue): input, including context sent to the model.
+- **O** (cyan): output.
+- **R** (grey): reasoning.
+- **C** (light grey): cache reads and writes, if enabled.
+
+In the example, “Build and test” used 10,000 tokens. Input accounts for
+6,000 (60%), output for 2,000 (20%) and reasoning for 2,000 (20%). The
+chart rounds each segment to terminal rows. A small share can disappear,
+so check the coloured counts below the prompt.
 
 ## Understand the counts
 
-The plugin adds the input, output and reasoning fields from each assistant
-step between a user message and successful completion. A question that
-triggers several tools can use multiple model calls. Input includes
-context that OpenCode sends to the model, not just the text you typed.
+The plugin adds the input, output and reasoning fields from each
+assistant step between a user message and successful completion. A
+question that triggers several tools can use multiple model calls. Input
+includes context that OpenCode sends to the model, not just the text you
+typed.
 
-Cache reads and writes are excluded by default. Set `includeCache: true` in
-the plugin options to include them. The plugin skips failed, interrupted
-and unfinished turns and turns with no positive token count.
+Cache reads and writes are excluded by default. Set `includeCache: true`
+in the plugin options to include them. The plugin skips failed,
+interrupted and unfinished turns and turns with no positive token count.
 
-**Latest**, **Peak**, **Average** and **Total** describe the displayed
-questions. Selecting a different question changes the detail view, not
-these statistics.
+See [installation and cache options](../INSTALL.md) to change what the
+plugin counts. Token counts are not billing estimates.
 
 ## Privacy
 

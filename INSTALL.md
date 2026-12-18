@@ -1,6 +1,6 @@
 # Install Token Heatmap
 
-Use OpenCode V2 in a terminal that supports Unicode Braille characters and true colour. Choose one installation method.
+Use OpenCode V2 in a terminal with Unicode block characters and colour support. Choose one installation method.
 
 By default, the heatmap counts input + output + reasoning tokens. To also count cache reads and writes, add the plugin with this option in `opencode.json` or `opencode.jsonc`:
 
@@ -21,7 +21,7 @@ For a local installation, add the same `options` object to the plugin's path ent
 opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 ```
 
-Open a session, show the sidebar and complete a question. Look for **Tokens per question**. Run `/reload` if needed.
+Open a session, show the sidebar and complete a question. Look for **Peak**, **Last** and **Avg** above the heatmap. Expand **Distribution of I,O,R** below the prompt to see the second chart. [Read the sidebar guide](docs/token-heatmap.md).
 
 To update or remove the package, use the matching command:
 
@@ -46,4 +46,5 @@ OpenCode discovers the directory automatically. Run `/reload`. To update, run `g
 - **Duplicate plugin:** Keep either the package or the local copy. Do not register an automatically discovered folder again.
 - **No completed answers:** Wait for a successful answer that reports tokens.
 - **History unavailable:** Reopen the session and check your OpenCode version. The plugin was tested on 2.4.3.
-- **Boxes instead of dots:** Choose a terminal font with Unicode Braille support.
+- **Missing bars or arrows:** Choose a terminal font with Unicode block and triangle characters.
+- **Old chart after an update:** Restart OpenCode and check that only one copy of the plugin is installed.

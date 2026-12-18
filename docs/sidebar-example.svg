@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="520" viewBox="0 0 380 520">
+  <title>Token Heatmap example: Build and test used 10,000 tokens</title>
+  <rect width="380" height="520" rx="14" fill="#12161d"/>
+  <g font-family="monospace" font-size="15" fill="#edf2f8">
+    <text x="20" y="31">Peak: 10K</text><text x="136" y="31">Last: 3K</text><text x="248" y="31">Avg: 5K</text>
+    <g font-size="23">
+      <text x="20" y="64" fill="#ebe656">□</text><text x="44" y="64" fill="#f5da38">□</text>
+      <text x="68" y="64" fill="#ff5656">▣</text><text x="92" y="64" fill="#eee24c">□</text>
+    </g>
+    <g fill="none" stroke="#edf2f8">
+      <rect x="20" y="102" width="316" height="128" rx="6"/>
+      <rect x="20" y="282" width="316" height="36" rx="6"/>
+      <rect x="20" y="382" width="316" height="128" rx="6"/>
+    </g>
+    <text x="151" y="92">Tokens</text>
+    <text x="342" y="115">10K</text><text x="342" y="171">5K</text><text x="342" y="229">0</text>
+    <path fill="#ebe656" d="M24 202h72v24H24z"/>
+    <path fill="#f5da38" d="M98 166h72v60H98z"/>
+    <path fill="#ff5656" d="M172 106h79v120h-79z"/>
+    <path fill="#eee24c" d="M253 190h79v36h-79z"/>
+    <text x="207" y="245">▲</text>
+    <text x="178" y="270" text-anchor="middle">‹ Q3/4 › · 10,000 tokens</text>
+    <text x="32" y="305">Build and test</text>
+    <path fill="#5f87ff" d="M20 324h100v24H20zM24 410h72v96H24zM98 458h72v48H98zM172 434h79v72h-79zM253 426h79v80h-79z"/>
+    <path fill="#5fffff" d="M128 324h100v24H128zM24 394h72v16H24zM98 410h72v48H98zM172 410h79v24h-79zM253 394h79v32h-79z"/>
+    <path fill="#8a8a8a" d="M236 324h100v24H236zM24 386h72v8H24zM98 386h72v24H98zM172 386h79v24h-79zM253 386h79v8h-79z"/>
+    <g fill="#000" text-anchor="middle">
+      <text x="70" y="341">I: 6,000</text><text x="178" y="341">O: 2,000</text><text x="286" y="341">R: 2,000</text>
+    </g>
+    <text x="190" y="372" text-anchor="middle">▾ Distribution of I,O,R</text>
+    <text x="350" y="399" fill="#8a8a8a">R</text><text x="350" y="452" fill="#5fffff">O</text><text x="350" y="505" fill="#5f87ff">I</text>
+  </g>
+</svg>
