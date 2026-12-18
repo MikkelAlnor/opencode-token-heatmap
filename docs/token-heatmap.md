@@ -5,8 +5,8 @@
 session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Simulated OpenCode terminal session with question 10 of 30 selected
-and the distribution chart collapsed](terminal-wide.svg)
+![Simulated OpenCode session investigating the missing tuna notes with
+question 10 of 30 selected](terminal-biscuit.svg)
 
 ## Find a question
 
@@ -19,10 +19,10 @@ and the distribution chart collapsed](terminal-wide.svg)
 
 **Q10/30** means the tenth of 30 displayed questions. In this example,
 totals range from 250 to 10,000 tokens. The conversation shows the
-latest search fix, but the sidebar shows the earlier “Build and test”
-question. The number beside the counter is its total. The coloured
-labels show counts for each nonzero token type. Question numbers change
-as older questions leave the window.
+latest search fix, but the sidebar shows an earlier question about the
+cat. The number beside the counter is its total. The coloured labels
+show counts for each nonzero token type. Question numbers change as
+older questions leave the window.
 
 ## Read the scale
 
@@ -52,10 +52,10 @@ the upper chart. Read the segments from bottom to top:
 - **R** (grey): reasoning.
 - **C** (light grey): cache reads and writes, if enabled.
 
-In the example, “Build and test” used 10,000 tokens. Input accounts for
-6,000 (60%), output for 2,000 (20%) and reasoning for 2,000 (20%). The
-chart rounds each segment to terminal rows. A small share can disappear,
-so check the coloured counts below the prompt.
+In the example, “Who gave the cat admin rights?” used 10,000 tokens.
+Input accounts for 6,000 (60%), output for 2,000 (20%) and reasoning for
+2,000 (20%). The chart rounds each segment to terminal rows. A small
+share can disappear, so check the coloured counts below the prompt.
 
 ## Understand the counts
 

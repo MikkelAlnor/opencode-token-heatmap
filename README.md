@@ -24,11 +24,11 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 ## Read the sidebar
 
 <p align="center">
-  <a href="docs/terminal-wide.svg"><img src="docs/terminal-wide.svg" width="100%" alt="Mock OpenCode terminal with a code diff and test results on the left and 30 questions in the sidebar. Question 10 is selected and the distribution chart is collapsed."></a>
+  <a href="docs/terminal-biscuit.svg"><img src="docs/terminal-biscuit.svg" width="100%" alt="Simulated OpenCode session investigating Biscuit the cat and 47 missing tuna notes. The sidebar shows question 10 of 30."></a>
 </p>
 
 1. **Find a spike.** In this simulated session, the short green bars show small requests. The red bar for question 10 shows 10,000 tokens, 2.5 times the average. Select the bar or its heatmap square.
-2. **Inspect the question.** “Build and test” used 6,000 input, 2,000 output and 2,000 reasoning tokens. Use **‹** and **›** to compare nearby questions.
+2. **Inspect the question.** “Who gave the cat admin rights?” used 6,000 input, 2,000 output and 2,000 reasoning tokens. Use **‹** and **›** to compare nearby questions.
 3. **Compare proportions.** Expand **Distribution of I,O,R**. The blue segment of the tenth bar shows that input accounted for 60% of the total.
 
 [Learn how the charts scale and what the counts include →](docs/token-heatmap.md)
