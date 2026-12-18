@@ -6,7 +6,7 @@ session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
 ![Simulated OpenCode terminal session with question 10 of 30 selected
-and the distribution chart collapsed](terminal-session.svg)
+and the distribution chart collapsed](terminal-wide.svg)
 
 ## Find a question
 

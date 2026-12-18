@@ -24,7 +24,7 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 ## Read the sidebar
 
 <p align="center">
-  <img src="docs/terminal-session.svg" width="100%" alt="Mock OpenCode terminal session with a search fix on the left and 30 questions in the sidebar. Question 10 is selected and the distribution chart is collapsed.">
+  <a href="docs/terminal-wide.svg"><img src="docs/terminal-wide.svg" width="100%" alt="Mock OpenCode terminal with a code diff and test results on the left and 30 questions in the sidebar. Question 10 is selected and the distribution chart is collapsed."></a>
 </p>
 
 1. **Find a spike.** In this simulated session, the short green bars show small requests. The red bar for question 10 shows 10,000 tokens, 2.5 times the average. Select the bar or its heatmap square.
