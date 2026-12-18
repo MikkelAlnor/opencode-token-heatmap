@@ -7,7 +7,13 @@ const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumSig
 const axisFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 })
 const sidebarWidth = 38
 const innerWidth = sidebarWidth - 2
-const heatRows = 15
+// One colour per terminal row, from the top of the chart to the baseline.
+const barColors = [
+  "#ff5656", "#ff714c", "#ff8d41", "#ffa837", "#fdbc36",
+  "#f8c73f", "#f3d347", "#eede50", "#e3e559", "#cae065",
+  "#b0db70", "#97d67b", "#7dd186", "#64cc92", "#4ac79d",
+]
+const heatRows = barColors.length
 const mixRows = 15
 const tmux = !!process.env.TMUX || process.env.TERM_PROGRAM === "tmux" || process.env.TERM?.startsWith("tmux")
 const tmuxScale = ["#5fd787", "#87d75f", "#d7d75f", "#ffff5f", "#ffff5f", "#ffd75f", "#ffd75f", "#ffd700", "#ffd700", "#ff875f", "#ff5f5f"]
@@ -103,7 +109,7 @@ export default Plugin.define({
                 <box flexDirection="row">
                 <box flexDirection="row" width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff">
                   <box flexDirection="column">
-                    <For each={Array.from({ length: heatRows }, (_, index) => index)}>{(_, row) =>
+                    <For each={barColors}>{(barColor, row) =>
                       <box flexDirection="row">
                         <For each={Array.from({ length: plotWidth }, (_, index) => index)}>{(_, col) => {
                           const index = columns[col()]
@@ -111,7 +117,7 @@ export default Plugin.define({
                           const filled = row() >= heatRows - height
                           const divider = col() > 0 && columns[col() - 1] !== index
                           return <text width={1} fg={filled ? "#000000" : "#ffffff"}
-                            bg={filled ? heatColor(counts[index] / max) : undefined}
+                            bg={filled ? barColor : undefined}
                             onMouseDown={() => select(index)}>
                             {filled ? (divider ? "▏" : " ") : guide(col() - cursor())}
                           </text>
