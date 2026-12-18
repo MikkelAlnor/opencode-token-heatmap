@@ -5,8 +5,8 @@
 session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Sidebar example with question 10 of 30 selected and the distribution
-chart collapsed](sidebar-30-questions.svg)
+![Simulated OpenCode terminal session with question 10 of 30 selected
+and the distribution chart collapsed](terminal-session.svg)
 
 ## Find a question
 
@@ -18,10 +18,11 @@ chart collapsed](sidebar-30-questions.svg)
     at a time.
 
 **Q10/30** means the tenth of 30 displayed questions. In this example,
-totals range from 500 to 10,000 tokens. The number beside the counter is
-the selected question’s total. The box below shows the prompt. The
-coloured labels show counts for each nonzero token type. Question
-numbers change as older questions leave the window.
+totals range from 250 to 10,000 tokens. The conversation shows the
+latest search fix, but the sidebar shows the earlier “Build and test”
+question. The number beside the counter is its total. The coloured
+labels show counts for each nonzero token type. Question numbers change
+as older questions leave the window.
 
 ## Read the scale
 
