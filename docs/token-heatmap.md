@@ -5,8 +5,8 @@
 session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Sidebar example with question 3 of 4 selected and the distribution
-chart open](sidebar-example.svg)
+![Sidebar example with question 10 of 15 selected and the distribution
+chart collapsed](sidebar-example.svg)
 
 ## Find a question
 
@@ -17,7 +17,7 @@ chart open](sidebar-example.svg)
 3.  Use **‹** and **›** beside the question number to move one question
     at a time.
 
-**Q3/4** means the third of four displayed questions. The number beside
+**Q10/15** means the tenth of 15 displayed questions. The number beside
 it is the selected question’s total. The box below shows the prompt. The
 coloured labels show counts for each nonzero token type. Question
 numbers change as older questions leave the window.

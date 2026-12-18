@@ -24,12 +24,12 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 ## Read the sidebar
 
 <p align="center">
-  <img src="docs/sidebar-example.svg" width="380" alt="Illustrated example: question 3 of 4 used 10,000 tokens. The lower chart shows 60% input, 20% output and 20% reasoning.">
+  <img src="docs/sidebar-example.svg" width="380" alt="Question 10 of 15 used 10,000 tokens, twice the session average. The distribution chart is collapsed.">
 </p>
 
-1. **Find a spike.** In this example, the third bar reaches 10,000 tokens, twice the average. Select the bar or its heatmap square.
+1. **Find a spike.** The tenth bar reaches 10,000 tokens, twice the average. Select the bar or its heatmap square.
 2. **Inspect the question.** “Build and test” used 6,000 input, 2,000 output and 2,000 reasoning tokens. Use **‹** and **›** to compare nearby questions.
-3. **Compare proportions.** The lower bars all have the same height. Read the third bar to see that input accounted for 60% of the total.
+3. **Compare proportions.** Expand **Distribution of I,O,R**. The blue segment of the tenth bar shows that input accounted for 60% of the total.
 
 [Learn how the charts scale and what the counts include →](docs/token-heatmap.md)
 
