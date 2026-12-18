@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="390" viewBox="0 0 380 390">
-  <title>Question 10 of 15: Build and test used 10,000 tokens. Distribution collapsed.</title>
+  <title>15-question session: Build and test used 10,000 tokens. Distribution collapsed.</title>
   <rect width="380" height="390" rx="14" fill="#12161d"/>
   <g font-family="monospace" font-size="15" fill="#edf2f8">
     <text x="20" y="31">Peak: 10K</text><text x="136" y="31">Last: 3K</text><text x="248" y="31">Avg: 5K</text>

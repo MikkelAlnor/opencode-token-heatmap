@@ -24,7 +24,7 @@ Tested on **OpenCode 2.4.3**. No separate API key or additional packages require
 ## Read the sidebar
 
 <p align="center">
-  <img src="docs/sidebar-example.svg" width="380" alt="Question 10 of 15 used 10,000 tokens, twice the session average. The distribution chart is collapsed.">
+  <img src="docs/sidebar-15-questions.svg" width="380" alt="Question 10 of 15 used 10,000 tokens, twice the session average. The distribution chart is collapsed.">
 </p>
 
 1. **Find a spike.** The tenth bar reaches 10,000 tokens, twice the average. Select the bar or its heatmap square.

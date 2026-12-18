@@ -6,7 +6,7 @@ session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
 ![Sidebar example with question 10 of 15 selected and the distribution
-chart collapsed](sidebar-example.svg)
+chart collapsed](sidebar-15-questions.svg)
 
 ## Find a question
 
