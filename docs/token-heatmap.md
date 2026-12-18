@@ -5,8 +5,8 @@
 session. The sidebar shows up to 30 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Sidebar example with question 10 of 15 selected and the distribution
-chart collapsed](sidebar-15-questions.svg)
+![Sidebar example with question 10 of 30 selected and the distribution
+chart collapsed](sidebar-30-questions.svg)
 
 ## Find a question
 
@@ -17,8 +17,9 @@ chart collapsed](sidebar-15-questions.svg)
 3.  Use **‹** and **›** beside the question number to move one question
     at a time.
 
-**Q10/15** means the tenth of 15 displayed questions. The number beside
-it is the selected question’s total. The box below shows the prompt. The
+**Q10/30** means the tenth of 30 displayed questions. In this example,
+totals range from 500 to 10,000 tokens. The number beside the counter is
+the selected question’s total. The box below shows the prompt. The
 coloured labels show counts for each nonzero token type. Question
 numbers change as older questions leave the window.
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="414" viewBox="0 0 380 414">
+  <title>30-question session: Build and test used 10,000 tokens. Distribution collapsed.</title>
+  <rect width="380" height="414" rx="14" fill="#12161d"/>
+  <g font-family="monospace" font-size="15" fill="#edf2f8">
+    <text x="20" y="31">Peak: 10K</text><text x="136" y="31">Last: 3K</text><text x="248" y="31">Avg: 5K</text>
+    <g font-size="23" text-anchor="middle">
+      <text x="38" y="64" fill="#ebe656">□</text><text x="58" y="64" fill="#f5da38">□</text>
+      <text x="78" y="64" fill="#9bd77a">□</text><text x="98" y="64" fill="#fbd123">□</text>
+      <text x="118" y="64" fill="#f2de42">□</text><text x="138" y="64" fill="#f8d52d">□</text>
+      <text x="158" y="64" fill="#eee24c">□</text><text x="178" y="64" fill="#ffcd19">□</text>
+      <text x="198" y="64" fill="#f5da38">□</text><text x="218" y="64" fill="#ff5656">▣</text>
+      <text x="238" y="64" fill="#ebe656">□</text><text x="258" y="64" fill="#f8d52d">□</text>
+      <text x="278" y="64" fill="#ff9238">□</text><text x="298" y="64" fill="#f2de42">□</text>
+      <text x="318" y="64" fill="#eee24c">□</text>
+      <text x="38" y="88" fill="#72cf8b">□</text><text x="58" y="88" fill="#f3dc3d">□</text>
+      <text x="78" y="88" fill="#fdcf1e">□</text><text x="98" y="88" fill="#c3de68">□</text>
+      <text x="118" y="88" fill="#ff7447">□</text><text x="138" y="88" fill="#fad328">□</text>
+      <text x="158" y="88" fill="#f0e047">□</text><text x="178" y="88" fill="#ffaf28">□</text>
+      <text x="198" y="88" fill="#f7d732">□</text><text x="218" y="88" fill="#ff9237">□</text>
+      <text x="238" y="88" fill="#9bd77a">□</text><text x="258" y="88" fill="#fad328">□</text>
+      <text x="278" y="88" fill="#f0e047">□</text><text x="298" y="88" fill="#f3dc3d">□</text>
+      <text x="318" y="88" fill="#eee24c">□</text>
+    </g>
+    <g transform="translate(0 24)">
+    <g fill="none" stroke="#edf2f8">
+      <rect x="20" y="102" width="316" height="128" rx="6"/>
+      <rect x="20" y="282" width="316" height="36" rx="6"/>
+    </g>
+    <text x="151" y="92">Tokens</text>
+    <text x="342" y="115">10K</text><text x="342" y="171">5K</text><text x="342" y="229">0</text>
+    <g stroke-width="8">
+      <path stroke="#ebe656" d="M33 226v-24 M133 226v-24"/>
+      <path stroke="#f5da38" d="M43 226v-60 M113 226v-60"/>
+      <path stroke="#9bd77a" d="M53 226v-12 M283 226v-12"/>
+      <path stroke="#fbd123" d="M63 226v-84"/>
+      <path stroke="#f2de42" d="M73 226v-48 M163 226v-48"/>
+      <path stroke="#f8d52d" d="M83 226v-72 M143 226v-72"/>
+      <path stroke="#eee24c" d="M93 226v-36 M173 226v-36 M323 226v-36"/>
+      <path stroke="#ffcd19" d="M103 226v-96"/>
+      <path stroke="#ff5656" d="M123 226v-120"/>
+      <path stroke="#ff9238" d="M153 226v-108"/>
+      <path stroke="#72cf8b" d="M183 226v-6"/>
+      <path stroke="#f3dc3d" d="M193 226v-54 M313 226v-54"/>
+      <path stroke="#fdcf1e" d="M203 226v-90"/>
+      <path stroke="#c3de68" d="M213 226v-18"/>
+      <path stroke="#ff7447" d="M223 226v-114"/>
+      <path stroke="#fad328" d="M233 226v-78 M293 226v-78"/>
+      <path stroke="#f0e047" d="M243 226v-42 M303 226v-42"/>
+      <path stroke="#ffaf28" d="M253 226v-102"/>
+      <path stroke="#f7d732" d="M263 226v-66"/>
+      <path stroke="#ff9237" d="M273 226v-108"/>
+    </g>
+    <text x="123" y="245" text-anchor="middle">▲</text>
+    <text x="178" y="270" text-anchor="middle">‹ Q10/30 › · 10,000 tokens</text>
+    <text x="32" y="305">Build and test</text>
+    <path fill="#5f87ff" d="M20 324h100v24H20z"/>
+    <path fill="#5fffff" d="M128 324h100v24H128z"/>
+    <path fill="#8a8a8a" d="M236 324h100v24H236z"/>
+    <g fill="#000" text-anchor="middle">
+      <text x="70" y="341">I: 6,000</text><text x="178" y="341">O: 2,000</text><text x="286" y="341">R: 2,000</text>
+    </g>
+    <text x="190" y="372" text-anchor="middle">▸ Distribution of I,O,R</text>
+    </g>
+  </g>
+</svg>
