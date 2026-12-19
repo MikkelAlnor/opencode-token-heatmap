@@ -47,6 +47,12 @@ The red diamond marks Biscuit’s final request: **“Can we roll this back? Sen
 |---:|---:|---:|---:|
 | 6,000 (60%) | 2,000 (20%) | 2,000 (20%) | 0 |
 
+<p align="center">
+  <img src="docs/distribution-grid.png" width="48%" alt="Expanded Distribution of I,O,R. Columns line up with the questions above. Blue is input, cyan output and grey reasoning. Exact counts sit above the grid.">
+</p>
+
+Click any column in the lower grid to inspect that question. The exact I/O/R counts stay visible above the grid.
+
 [How the scale and token counts work →](docs/token-heatmap.md#read-the-scale)
 
 ## Common questions
