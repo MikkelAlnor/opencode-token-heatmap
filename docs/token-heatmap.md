@@ -6,7 +6,7 @@ session. The sidebar shows up to 45 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
 ![Biscuit’s 42 breakfasts: a fictional session in OpenCode with question
-42 selected and the distribution chart collapsed](biscuit-42.png)
+42 selected and the distribution chart collapsed](biscuit-42-folded.png)
 
 ## Find a question
 

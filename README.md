@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="docs/biscuit-42.png">Full-size preview</a> &nbsp;·&nbsp;
+  <a href="docs/biscuit-42-folded.png">Full-size preview</a> &nbsp;·&nbsp;
   <a href="docs/token-heatmap.md">User guide</a> &nbsp;·&nbsp;
   <a href="INSTALL.md#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
   <a href="https://github.com/MikkelAlnor/opencode-token-heatmap/issues">Report an issue</a>
@@ -17,10 +17,10 @@
 The feeder serves breakfast once a day. Biscuit found the time zone button.
 
 <p align="center">
-  <a href="docs/biscuit-42.png"><img src="docs/biscuit-42.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and Biscuit’s 10,000-token rollback request with the distribution chart collapsed."></a>
+  <a href="docs/biscuit-42-folded.png"><img src="docs/biscuit-42-folded.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and Biscuit’s 10,000-token rollback request with the distribution chart collapsed."></a>
 </p>
 
-*OpenCode 2.4.3 in a 160 × 65 terminal, with fictional messages and token counts. [Open the full-size preview →](docs/biscuit-42.png)*
+*OpenCode 2.4.3 in a 160 × 65 terminal, with fictional messages and token counts. [Open the full-size preview →](docs/biscuit-42-folded.png)*
 
 1. **Find the spike.** The red diamond marks question 42. The last bar reaches 10,000 tokens. The dashed line marks the average across all 42 questions.
 2. **Read the prompt.** “Can we roll this back? Sent from my iPaw.” Use **‹** and **›** beside the question number to see what led to this appeal.
