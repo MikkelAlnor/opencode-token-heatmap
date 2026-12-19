@@ -23,7 +23,7 @@ const heatRows = barColors.length
 const tilePairs = Array.from({ length: heatRows / 2 }, (_, i) => i * 2)
 // A terminal cell is roughly two squares tall. Draw the middle and bottom seams.
 const seams = TextAttributes.STRIKETHROUGH | TextAttributes.UNDERLINE
-const mixRows = 15
+const gridLine = "#0d141b"
 const tmux = !!process.env.TMUX || process.env.TERM_PROGRAM === "tmux" || process.env.TERM?.startsWith("tmux")
 const tmuxScale = ["#5fd787", "#87d75f", "#d7d75f", "#ffff5f", "#ffff5f", "#ffd75f", "#ffd75f", "#ffd700", "#ffd700", "#ff875f", "#ff5f5f"]
 const heatColor = (fraction: number) => tmux ? tmuxScale[Math.round(fraction * (tmuxScale.length - 1))] : color(fraction)
@@ -87,6 +87,7 @@ export default Plugin.define({
             const axisWidth = innerWidth - plotWidth - 2 - leftMargin
             const parts: ("input" | "output" | "reasoning" | "cache")[] = ["input", "output", "reasoning"]
             if (context.options?.includeCache === true) parts.push("cache")
+            const mixes = questions.map((q, index) => stack(q, parts, counts[index], tilePairs.length))
             const visible = () => parts.filter(part => current()[part] > 0)
             const label = (name: string, value: number, items: number) => {
               const width = Math.floor((plotWidth + 2 - (items - 1)) / items)
@@ -120,7 +121,7 @@ export default Plugin.define({
                         <For each={columns()}>{index => {
                           const top = barTops[index]
                           const shade = Math.max(row, top)
-                          return <text width={1} attributes={seams} fg="#0d141b"
+                          return <text width={1} attributes={seams} fg={gridLine}
                             bg={row + 1 < top ? emptyTile : (selected() === index ? selectedColors : barColors)[shade]}
                             onMouseDown={() => select(index)}>▏</text>
                         }}</For>
@@ -159,38 +160,34 @@ export default Plugin.define({
               <box flexDirection="column" marginLeft={leftMargin} width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff" paddingX={1}>
                 <text fg={context.theme.text.base} maxHeight={6} truncate>{current().text}</text>
               </box>
-              <box flexDirection="column" marginLeft={leftMargin}>
+              <box flexDirection="column" marginLeft={leftMargin} marginBottom={mixOpen() ? 1 : 0}>
                 <box flexDirection="row" width={plotWidth + 2} justifyContent="center" onMouseDown={() => setMixOpen(!mixOpen())}>
                   <text fg={context.theme.text.base}>{`${mixOpen() ? "▾" : "▸"} Distribution of I,O,R`}</text>
                 </box>
                 <Show when={mixOpen()}>
-                <box flexDirection="row" gap={1} width={plotWidth + 2}>
+                <box flexDirection="row" gap={1} width={plotWidth + 2} marginTop={1}>
                   <For each={visible()}>{part =>
                     <box flexGrow={1} flexBasis={0} alignItems="center" backgroundColor={fills[part]}>
                       <text fg="#000000">{label(part[0].toUpperCase(), current()[part], visible().length)}</text>
                     </box>
                   }</For>
                 </box>
-                <box flexDirection="row">
-                <box flexDirection="row" width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff">
-                  <box flexDirection="column">
-                    <For each={Array.from({ length: mixRows }, (_, index) => index)}>{(_, row) =>
+                <box flexDirection="row" marginTop={1}>
+                  <box flexDirection="column" width={plotWidth + 2} paddingX={1}>
+                    <For each={tilePairs}>{(_, row) =>
                       <box flexDirection="row">
-                        <For each={columns()}>{(index, col) => {
-                          const rows = stack(questions[index], parts, counts[index], mixRows)
-                          const divider = () => col() > 0 && columns()[col() - 1] !== index
-                          return <text width={1} fg="#000000" bg={fills[rows[row()]]}
-                            onMouseDown={() => select(index)}>{divider() ? "▏" : " "}</text>
-                        }}</For>
+                        <For each={columns()}>{index =>
+                          <text width={1} attributes={seams} fg={gridLine} bg={fills[mixes[index][row()]]}
+                            onMouseDown={() => select(index)}>▏</text>
+                        }</For>
                       </box>
                     }</For>
                   </box>
-                </box>
-                <box flexDirection="column" width={axisWidth} height={mixRows} marginTop={1} alignItems="center" justifyContent="space-between">
-                  <For each={parts.slice().reverse()}>{part =>
-                    <text fg={fills[part]}><b>{part[0].toUpperCase()}</b></text>
-                  }</For>
-                </box>
+                  <box flexDirection="column" width={axisWidth} height={tilePairs.length} alignItems="center" justifyContent="space-between">
+                    <For each={parts.slice().reverse()}>{part =>
+                      <text fg={fills[part]}><b>{part[0].toUpperCase()}</b></text>
+                    }</For>
+                  </box>
                 </box>
                 </Show>
               </box>

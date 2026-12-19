@@ -27,14 +27,14 @@ The right axis shows tokens. **K** means thousands and **M** means millions. Whe
 
 ## Compare token types
 
-Expand **Distribution of I,O,R** to see the selected question's coloured counts and the chart. Each bar represents 100% of one question. It lines up with the same question in the upper chart. Read the segments from bottom to top:
+Expand **Distribution of I,O,R** to see the selected question's coloured counts and a second grid. Each column shows 100% of one question and lines up with the same question above. Read the colours from bottom to top:
 
 - **I** (blue): input, including context sent to the model.
 - **O** (cyan): output.
 - **R** (grey): reasoning.
 - **C** (light grey): cache reads and writes, if enabled.
 
-In the example, “Can we roll this back? Sent from my iPaw.” used 10,000 tokens. Input accounts for 6,000 (60%), output for 2,000 (20%) and reasoning for 2,000 (20%). The chart rounds each segment to terminal rows. A small share can disappear, so check the coloured counts above the lower chart.
+In the example, “Can we roll this back? Sent from my iPaw.” used 10,000 tokens. Input accounts for 6,000 (60%), output for 2,000 (20%) and reasoning for 2,000 (20%). The grid rounds each segment to half-cell tiles. A small share can disappear, so check the coloured counts above the grid.
 
 ## Understand the counts
 
