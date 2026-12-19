@@ -12,12 +12,12 @@
 
 **Token Heatmap** shows how many tokens each of your last **45 completed questions** used in OpenCode. Click a dot or bar to see the prompt, its total and the split between input, output and reasoning.
 
-## Biscuit’s 42 breakfasts
+## Preview
 
 The feeder serves breakfast once a day. Biscuit found the time zone button.
 
 <p align="center">
-  <a href="docs/biscuit-42.png"><img src="docs/biscuit-42.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and the token breakdown for Biscuit’s 10,000-token rollback request."></a>
+  <a href="docs/biscuit-42.png"><img src="docs/biscuit-42.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and Biscuit’s 10,000-token rollback request with the distribution chart collapsed."></a>
 </p>
 
 *OpenCode 2.4.3 in a 160 × 65 terminal, with fictional messages and token counts. [Open the full-size preview →](docs/biscuit-42.png)*
