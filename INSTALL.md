@@ -21,7 +21,7 @@ For a local installation, add the same `options` object to the plugin's path ent
 opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 ```
 
-Open a session, show the sidebar and complete a question. Look for **Peak**, **Last** and **Avg** above the heatmap. Expand **Distribution of I,O,R** below the prompt to see the second chart. [Read the sidebar guide](docs/token-heatmap.md).
+Open a session, show the sidebar and complete a question. Look for the coloured dots above the bars. Expand **Distribution of I,O,R** below the prompt to see the second chart. [Read the sidebar guide](docs/token-heatmap.md).
 
 To update or remove the package, use the matching command:
 

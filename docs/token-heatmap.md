@@ -2,33 +2,33 @@
 
 
 [Install the plugin](../INSTALL.md) and open an OpenCode terminal
-session. The sidebar shows up to 30 completed questions, oldest first.
+session. The sidebar shows up to 45 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Simulated OpenCode session investigating the missing tuna notes with
-question 10 of 30 selected](terminal-biscuit.svg)
+![Biscuit’s 42 breakfasts: a fictional session in OpenCode with question
+42 selected and both charts visible](biscuit-42.png)
 
 ## Find a question
 
-1.  Select a heatmap square. Read the squares from left to right, then
-    move to the next row.
-2.  Click a bar in either chart to select the same question. The
-    triangle below the **Tokens** chart marks the selection.
+1.  Read the dots from left to right, then move to the next row. Each
+    row has 15 slots. A diamond with white side markers shows the
+    selected question.
+2.  Click a dot or a bar in either chart. A white line sits under the
+    selected bar in the upper chart. Both charts scroll together to keep
+    the selection visible.
 3.  Use **‹** and **›** beside the question number to move one question
     at a time.
 
-**Q10/30** means the tenth of 30 displayed questions. In this example,
-totals range from 250 to 10,000 tokens. The conversation shows the
-latest search fix, but the sidebar shows an earlier question about the
-cat. The number beside the counter is its total. The coloured labels
-show counts for each nonzero token type. Question numbers change as
-older questions leave the window.
+**Q42/42** means the last of 42 questions. The heatmap shows all 42
+dots. The charts show questions 13–42. Select the first dot to see
+questions 1–30 instead. The total above the prompt matches the colour of
+the selected diamond. Question numbers change as older questions leave
+the 45-question window.
 
 ## Read the scale
 
-**Peak** is the largest total, **Last** is the newest total and **Avg**
-is the mean across the displayed questions. Selecting a different
-question does not change these values.
+The dashed line shows the average across all questions in the heatmap.
+The scale and average stay fixed as the charts scroll.
 
 The upper chart shows total tokens per question. Green indicates lower
 usage, yellow is intermediate and red is near the top of the scale. The
@@ -36,26 +36,28 @@ scale rounds up from the peak, so colours can change when the window
 changes.
 
 The right axis shows tokens. **K** means thousands and **M** means
-millions. When the peak exceeds 2.5 times the average, **Square root ·
-Tokens** appears. This scale makes smaller bars easier to see. A bar
-halfway up the chart then represents about a quarter of the axis
-maximum.
+millions. When the peak exceeds 2.5 times the average, the chart
+switches to a square-root scale. This makes smaller bars easier to see.
+Check the middle axis label: it then shows about a quarter of the axis
+maximum instead of half.
 
 ## Compare token types
 
-Expand **Distribution of I,O,R** below the coloured counts. Each bar
-represents 100% of one question. It lines up with the same question in
-the upper chart. Read the segments from bottom to top:
+Expand **Distribution of I,O,R** to see the selected question’s coloured
+counts and the chart. Each bar represents 100% of one question. It lines
+up with the same question in the upper chart. Read the segments from
+bottom to top:
 
 - **I** (blue): input, including context sent to the model.
 - **O** (cyan): output.
 - **R** (grey): reasoning.
 - **C** (light grey): cache reads and writes, if enabled.
 
-In the example, “Who gave the cat admin rights?” used 10,000 tokens.
-Input accounts for 6,000 (60%), output for 2,000 (20%) and reasoning for
-2,000 (20%). The chart rounds each segment to terminal rows. A small
-share can disappear, so check the coloured counts below the prompt.
+In the example, “Can we roll this back? Sent from my iPaw.” used 10,000
+tokens. Input accounts for 6,000 (60%), output for 2,000 (20%) and
+reasoning for 2,000 (20%). The chart rounds each segment to terminal
+rows. A small share can disappear, so check the coloured counts above
+the lower chart.
 
 ## Understand the counts
 

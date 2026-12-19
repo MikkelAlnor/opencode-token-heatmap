@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { stack, color, history, scale } from "./history.js"
+import { stack, color, history, scale, chartStart } from "./history.js"
 
 const user = { type: "user", text: "First" }
 const step = { type: "assistant", tokens: { input: 100, output: 20, reasoning: 5, cache: { read: 500, write: 10 } } }
@@ -19,10 +19,14 @@ assert.deepEqual((await history(async () => ({
 }), true))[0], {
   text: "First", input: 100, output: 20, reasoning: 5, cache: 510,
 })
-const data = Array.from({ length: 31 }, (_, input) =>
+const data = Array.from({ length: 46 }, (_, input) =>
   [done, { type: "assistant", tokens: { input, output: 1 } }, user]).flat()
 assert.deepEqual((await history(async () => ({ data, cursor: {} }))).map(q => q.input + q.output + q.reasoning),
-  Array.from({ length: 30 }, (_, i) => 30 - i))
+  Array.from({ length: 45 }, (_, i) => 45 - i))
+assert.equal(chartStart(15, 20, 30), 15)
+assert.equal(chartStart(15, 0, 30), 0)
+assert.equal(chartStart(0, 30, 30), 1)
+assert.equal(chartStart(0, 44, 30), 15)
 assert.equal(scale(23651), 25000)
 assert.equal(scale(2377), 2500)
 assert.equal(scale(800), 1000)

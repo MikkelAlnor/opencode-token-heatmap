@@ -1,6 +1,6 @@
 import { Plugin } from "@opencode/plugin/tui"
-import { createResource, createSignal, For, Show, onCleanup } from "solid-js"
-import { color, history, scale, stack } from "./history.js"
+import { createMemo, createResource, createSignal, For, Show, onCleanup } from "solid-js"
+import { chartStart, color, history, scale, stack } from "./history.js"
 
 const format = (n: number) => n.toLocaleString("en-US")
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumSignificantDigits: 3 })
@@ -60,21 +60,23 @@ export default Plugin.define({
             const [mixOpen, setMixOpen] = createSignal(false)
             const current = () => questions[selected()]
             // Outliers stay visible: a square root axis only compresses when one spike dominates.
-            const sqrt = peak > 2.5 * total / counts.length
+            const average = total / counts.length
+            const sqrt = peak > 2.5 * average
+            const tokenRow = (value: number) =>
+              heatRows - 1 - Math.round((heatRows - 1) * (sqrt ? Math.sqrt(value / max) : value / max))
+            const averageRow = tokenRow(average)
+            const barTops = counts.map(tokenRow)
+            const tokenColor = (count: number) => heatColor(Math.min(1, count / max))
             const fills = { input: "#5f87ff", output: "#5fffff", reasoning: "#8a8a8a", cache: "#afafaf" }
-            const plotWidth = Math.max(counts.length, innerWidth - 6)
-            const barWidth = Math.floor(plotWidth / counts.length)
-            const firstWide = counts.length - (plotWidth % counts.length)
-            const columns = counts.flatMap((_, index) =>
-              Array<number>(index < firstWide ? barWidth : barWidth + 1).fill(index))
+            const plotWidth = innerWidth - 6
+            const bars = Math.min(plotWidth, counts.length)
+            const start = createMemo((previous: number) => chartStart(previous, selected(), bars), counts.length - bars)
+            const barWidth = Math.floor(plotWidth / bars)
+            const firstWide = bars - (plotWidth % bars)
+            const columns = createMemo(() => counts.slice(start(), start() + bars).flatMap((_, index) =>
+              Array<number>(index < firstWide ? barWidth : barWidth + 1).fill(start() + index)))
             const leftMargin = 1
             const axisWidth = innerWidth - plotWidth - 2 - leftMargin
-            const cursor = () => {
-              const index = selected()
-              return (columns.indexOf(index) + columns.lastIndexOf(index)) / 2
-            }
-            const guide = (offset: number) =>
-              offset === 0 ? "│" : offset === -0.5 ? "▕" : offset === 0.5 ? "▏" : " "
             const parts: ("input" | "output" | "reasoning" | "cache")[] = ["input", "output", "reasoning"]
             if (context.options?.includeCache === true) parts.push("cache")
             const visible = () => parts.filter(part => current()[part] > 0)
@@ -84,46 +86,47 @@ export default Plugin.define({
               const count = full.length + name.length + 2 <= width ? full : compact.format(value)
               return `${name}:${count.length + name.length + 2 > width ? "" : " "}${count}`
             }
-            const summary = (name: string, value: number) => label(name, value, 3)
             return (
             <box flexDirection="column">
-              <box flexDirection="row" width={plotWidth + 2} marginLeft={leftMargin} justifyContent="space-between" marginBottom={1}>
-                <For each={[summary("Peak", peak), summary("Last", counts[last]), summary("Avg", Math.round(total / counts.length))]}>{text =>
-                  <text fg={context.theme.text.base}>{text}</text>
-                }</For>
-              </box>
-              <For each={[0, 15].filter(start => start < counts.length)}>{start =>
-                <box flexDirection="row" paddingX={2}>
-                  <For each={counts.slice(start, start + 15)}>{(n, offset) =>
-                    <text width={2}
-                      fg={heatColor(Math.min(1, n / max))} onMouseDown={() => select(start + offset())}>
-                      {selected() === start + offset() ? "▣" : "□"}
-                    </text>
-                  }</For>
+              <For each={[0, 15, 30]}>{start =>
+                <box flexDirection="row" marginLeft={leftMargin} width={plotWidth + 2} height={1}>
+                  <For each={counts.slice(start, start + 15)}>{(n, offset) => {
+                    const index = start + offset()
+                    const left = 2 * offset() + 1
+                    return <>
+                      <text position="absolute" left={left} width={1} fg={tokenColor(n)}
+                        onMouseDown={() => select(index)}>{selected() === index ? "◆" : "●"}</text>
+                      <Show when={selected() === index}>
+                        <text position="absolute" left={left - 1} width={1} fg="#ffffff">‹</text>
+                        <text position="absolute" left={left + 1} width={1} fg="#ffffff">›</text>
+                      </Show>
+                    </>
+                  }}</For>
                 </box>
               }</For>
-              <box flexDirection="column" marginTop={1} marginLeft={leftMargin}>
-                <box flexDirection="row" justifyContent="center">
-                  <text fg={context.theme.text.base}>{`${sqrt ? "Square root · " : ""}Tokens`}</text>
-                </box>
+              <box flexDirection="column" marginLeft={leftMargin}>
                 <box flexDirection="row">
                 <box flexDirection="row" width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff">
                   <box flexDirection="column">
                     <For each={barColors}>{(barColor, row) =>
                       <box flexDirection="row">
-                        <For each={Array.from({ length: plotWidth }, (_, index) => index)}>{(_, col) => {
-                          const index = columns[col()]
-                          const height = 1 + Math.round((heatRows - 1) * (sqrt ? Math.sqrt(counts[index] / max) : counts[index] / max))
-                          const filled = row() >= heatRows - height
-                          const divider = col() > 0 && columns[col() - 1] !== index
+                        <For each={columns()}>{(index, col) => {
+                          const filled = row() >= barTops[index]
+                          const dash = () => row() === averageRow && col() % 2 === 0
+                          const cell = () => filled && col() > 0 && columns()[col() - 1] !== index ? "▏" : " "
                           return <text width={1} fg={filled ? "#000000" : "#ffffff"}
                             bg={filled ? barColor : undefined}
                             onMouseDown={() => select(index)}>
-                            {filled ? (divider ? "▏" : " ") : guide(col() - cursor())}
+                            {dash() ? <u>{cell()}</u> : cell()}
                           </text>
                         }}</For>
                       </box>
                     }</For>
+                    <box flexDirection="row">
+                      <For each={columns()}>{index =>
+                        <text width={1} fg="#ffffff" onMouseDown={() => select(index)}>{index === selected() ? "─" : " "}</text>
+                      }</For>
+                    </box>
                   </box>
                 </box>
                 <box flexDirection="column" width={axisWidth} marginTop={1}>
@@ -136,7 +139,6 @@ export default Plugin.define({
                   }}</For>
                 </box>
                 </box>
-                <text fg="#ffffff">{" ".repeat(Math.floor(cursor()) + 1) + (Number.isInteger(cursor()) ? "▲" : "◢◣")}</text>
                 <box flexDirection="row" width={plotWidth + 2} justifyContent="center" gap={1}>
                   <box flexDirection="row">
                     <Show when={selected() > 0}>
@@ -148,32 +150,32 @@ export default Plugin.define({
                     </Show>
                   </box>
                   <text fg={context.theme.text.base}>·</text>
-                  <text fg={context.theme.text.base}><b>{`${format(counts[selected()])} tokens`}</b></text>
+                  <text fg={tokenColor(counts[selected()])}><b>{`${format(counts[selected()])} tokens`}</b></text>
                 </box>
               </box>
               <box flexDirection="column" marginLeft={leftMargin} width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff" paddingX={1}>
                 <text fg={context.theme.text.base} maxHeight={6} truncate>{current().text}</text>
               </box>
-              <box flexDirection="row" gap={1} marginLeft={leftMargin} width={plotWidth + 2}>
-                <For each={visible()}>{part =>
-                  <box flexGrow={1} flexBasis={0} alignItems="center" backgroundColor={fills[part]}>
-                    <text fg="#000000">{label(part[0].toUpperCase(), current()[part], visible().length)}</text>
-                  </box>
-                }</For>
-              </box>
-              <box flexDirection="column" marginTop={1} marginLeft={leftMargin}>
-                <box flexDirection="row" justifyContent="center" onMouseDown={() => setMixOpen(!mixOpen())}>
+              <box flexDirection="column" marginLeft={leftMargin}>
+                <box flexDirection="row" width={plotWidth + 2} justifyContent="center" onMouseDown={() => setMixOpen(!mixOpen())}>
                   <text fg={context.theme.text.base}>{`${mixOpen() ? "▾" : "▸"} Distribution of I,O,R`}</text>
                 </box>
                 <Show when={mixOpen()}>
+                <box flexDirection="row" gap={1} width={plotWidth + 2}>
+                  <For each={visible()}>{part =>
+                    <box flexGrow={1} flexBasis={0} alignItems="center" backgroundColor={fills[part]}>
+                      <text fg="#000000">{label(part[0].toUpperCase(), current()[part], visible().length)}</text>
+                    </box>
+                  }</For>
+                </box>
                 <box flexDirection="row">
                 <box flexDirection="row" width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff">
                   <box flexDirection="column">
                     <For each={Array.from({ length: mixRows }, (_, index) => index)}>{(_, row) =>
                       <box flexDirection="row">
-                        <For each={columns}>{(index, col) => {
+                        <For each={columns()}>{(index, col) => {
                           const rows = stack(questions[index], parts, counts[index], mixRows)
-                          const divider = () => col() > 0 && columns[col() - 1] !== index
+                          const divider = () => col() > 0 && columns()[col() - 1] !== index
                           return <text width={1} fg="#000000" bg={fills[rows[row()]]}
                             onMouseDown={() => select(index)}>{divider() ? "▏" : " "}</text>
                         }}</For>

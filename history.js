@@ -1,4 +1,8 @@
-// Read newest first so long sessions only need enough pages for 30 answers.
+export function chartStart(previous, selected, width) {
+  return Math.max(selected - width + 1, Math.min(previous, selected))
+}
+
+// Read newest first so long sessions only need enough pages for 45 answers.
 export async function history(page, includeCache = false) {
   const questions = []
   let cursor, usage
@@ -17,7 +21,7 @@ export async function history(page, includeCache = false) {
           questions.push({ ...usage, text: message.text.replace(/\s+/g, " ").trim() || "Attachment" })
         }
         usage = undefined
-        if (questions.length === 30) return questions.reverse()
+        if (questions.length === 45) return questions.reverse()
       }
     }
     cursor = result.cursor.next

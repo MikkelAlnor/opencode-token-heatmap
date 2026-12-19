@@ -4,12 +4,29 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
+  <a href="docs/biscuit-42.png">Full-size preview</a> &nbsp;·&nbsp;
   <a href="docs/token-heatmap.md">User guide</a> &nbsp;·&nbsp;
   <a href="INSTALL.md#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
   <a href="https://github.com/MikkelAlnor/opencode-token-heatmap/issues">Report an issue</a>
 </p>
 
-**Token Heatmap** shows token use for your last 30 completed questions in the OpenCode sidebar. Click a bar to see the prompt and its token count. Expand **Distribution of I,O,R** to compare how much each answer used for input, output and reasoning.
+**Token Heatmap** shows how many tokens each of your last **45 completed questions** used in OpenCode. Click a dot or bar to see the prompt, its total and the split between input, output and reasoning.
+
+## Biscuit’s 42 breakfasts
+
+The feeder serves breakfast once a day. Biscuit found the time zone button.
+
+<p align="center">
+  <a href="docs/biscuit-42.png"><img src="docs/biscuit-42.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and the token breakdown for Biscuit’s 10,000-token rollback request."></a>
+</p>
+
+*OpenCode 2.4.3 in a 160 × 65 terminal, with fictional messages and token counts. [Open the full-size preview →](docs/biscuit-42.png)*
+
+1. **Find the spike.** The red diamond marks question 42. The last bar reaches 10,000 tokens. The dashed line marks the average across all 42 questions.
+2. **Read the prompt.** “Can we roll this back? Sent from my iPaw.” Use **‹** and **›** beside the question number to see what led to this appeal.
+3. **Check the split.** Expand **Distribution of I,O,R**. Biscuit’s appeal used 6,000 input tokens, 2,000 output tokens and 2,000 reasoning tokens. It earned him zero extra breakfasts.
+
+Both charts show up to 30 questions at once. Select an earlier dot and the charts scroll together. [Read the sidebar guide →](docs/token-heatmap.md)
 
 ## Quick start
 
@@ -17,21 +34,11 @@
 opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 ```
 
-Open a session with a completed answer and show the sidebar. Look for **Peak**, **Last** and **Avg** above the heatmap. If the panel is missing, run `/reload`.
+Open a session with a completed answer and show the sidebar. Look for the coloured dots above the bars. If the panel is missing, run `/reload`.
 
 Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
 
-## Read the sidebar
-
-<p align="center">
-  <a href="docs/terminal-biscuit.svg"><img src="docs/terminal-biscuit.svg" width="100%" alt="Simulated OpenCode session investigating Biscuit the cat and 47 missing tuna notes. The sidebar shows question 10 of 30."></a>
-</p>
-
-1. **Find a spike.** In this simulated session, the short green bars show small requests. The red bar for question 10 shows 10,000 tokens, 2.5 times the average. Select the bar or its heatmap square.
-2. **Inspect the question.** “Who gave the cat admin rights?” used 6,000 input, 2,000 output and 2,000 reasoning tokens. Use **‹** and **›** to compare nearby questions.
-3. **Compare proportions.** Expand **Distribution of I,O,R**. The blue segment of the tenth bar shows that input accounted for 60% of the total.
-
-[Learn how the charts scale and what the counts include →](docs/token-heatmap.md)
+## Common questions
 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>
