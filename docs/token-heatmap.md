@@ -5,17 +5,21 @@
 session. The sidebar shows up to 45 completed questions, oldest first.
 It selects the latest question when it refreshes.
 
-![Biscuit’s 42 breakfasts: a fictional session in OpenCode with question
-42 selected and the distribution chart collapsed](biscuit-42-folded.png)
+![The sidebar with question 42 selected. The diamond, grid, token total
+and distribution control are labelled.](grid-guide.png)
+
+[View the full terminal preview: Biscuit’s 42
+breakfasts](biscuit-42-grid.png). The messages and token counts in this
+example are fictional.
 
 ## Find a question
 
 1.  Read the dots from left to right, then move to the next row. Each
     row has 15 slots. A diamond with white side markers shows the
     selected question.
-2.  Click a dot or a bar in either chart. A white line sits under the
-    selected bar in the upper chart. Both charts scroll together to keep
-    the selection visible.
+2.  Click a dot or a column in either chart. The selected column in the
+    upper grid brightens and a white line appears below it. Both charts
+    scroll together to keep the selection visible.
 3.  Use **‹** and **›** beside the question number to move one question
     at a time.
 
@@ -27,13 +31,14 @@ the 45-question window.
 
 ## Read the scale
 
-The dashed line shows the average across all questions in the heatmap.
-The scale and average stay fixed as the charts scroll.
+Read each column from the bottom up. Green tiles show the start of the
+column. Taller columns reach yellow, then red. Dark tiles are unused
+space. A dimmer pair at the top represents a half step. For an exact
+count, select the column and read the number above the prompt.
 
-The upper chart shows total tokens per question. Green indicates lower
-usage, yellow is intermediate and red is near the top of the scale. The
-scale rounds up from the peak, so colours can change when the window
-changes.
+The scale rounds up from the highest total across all the dots. It stays
+fixed as you scroll. A new answer can change the scale and the colours
+of earlier questions.
 
 The right axis shows tokens. **K** means thousands and **M** means
 millions. When the peak exceeds 2.5 times the average, the chart

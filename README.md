@@ -4,29 +4,14 @@
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="docs/biscuit-42-folded.png">Full-size preview</a> &nbsp;·&nbsp;
+  <a href="#preview">Preview</a> &nbsp;·&nbsp;
+  <a href="#read-the-grid">Read the grid</a> &nbsp;·&nbsp;
   <a href="docs/token-heatmap.md">User guide</a> &nbsp;·&nbsp;
   <a href="INSTALL.md#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
   <a href="https://github.com/MikkelAlnor/opencode-token-heatmap/issues">Report an issue</a>
 </p>
 
-**Token Heatmap** shows how many tokens each of your last **45 completed questions** used in OpenCode. Click a dot or bar to see the prompt, its total and the split between input, output and reasoning.
-
-## Preview
-
-The feeder serves breakfast once a day. Biscuit found the time zone button.
-
-<p align="center">
-  <a href="docs/biscuit-42-folded.png"><img src="docs/biscuit-42-folded.png" width="100%" alt="OpenCode debugging a cat feeder. The sidebar shows 42 questions, the last 30 bars and Biscuit’s 10,000-token rollback request with the distribution chart collapsed."></a>
-</p>
-
-*OpenCode 2.4.3 in a 160 × 65 terminal, with fictional messages and token counts. [Open the full-size preview →](docs/biscuit-42-folded.png)*
-
-1. **Find the spike.** The red diamond marks question 42. The last bar reaches 10,000 tokens. The dashed line marks the average across all 42 questions.
-2. **Read the prompt.** “Can we roll this back? Sent from my iPaw.” Use **‹** and **›** beside the question number to see what led to this appeal.
-3. **Check the split.** Expand **Distribution of I,O,R**. Biscuit’s appeal used 6,000 input tokens, 2,000 output tokens and 2,000 reasoning tokens. It earned him zero extra breakfasts.
-
-Both charts show up to 30 questions at once. Select an earlier dot and the charts scroll together. [Read the sidebar guide →](docs/token-heatmap.md)
+**Token Heatmap** puts your last **45 completed questions** in the OpenCode sidebar. Click a spike to see the prompt that caused it, then check how many tokens went to input, output and reasoning.
 
 ## Quick start
 
@@ -34,18 +19,56 @@ Both charts show up to 30 questions at once. Select an earlier dot and the chart
 opencode plugin add github:MikkelAlnor/opencode-token-heatmap
 ```
 
-Open a session with a completed answer and show the sidebar. Look for the coloured dots above the bars. If the panel is missing, run `/reload`.
+Open the sidebar in a session with a completed answer. If the dots don’t appear, run `/reload`.
 
-Tested on **OpenCode 2.4.3**. No separate API key or additional packages required. [Manual install, updates and removal →](INSTALL.md)
+Tested with **OpenCode 2.4.3**. No separate API key or extra packages required. [Update, configure or uninstall →](INSTALL.md)
+
+## Preview
+
+**Biscuit’s 42 breakfasts.** The feeder serves breakfast once a day. Biscuit found the time zone button.
+
+<p align="center">
+  <a href="docs/biscuit-42-grid.png"><img src="docs/biscuit-42-grid.png" width="100%" alt="OpenCode debugging a cat feeder. The heatmap shows 42 questions. The rightmost column reaches 10,000 tokens for Biscuit’s rollback request. Distribution is folded."></a>
+</p>
+
+*OpenCode in a 160 × 65 terminal with fictional messages and token counts. [View full size →](docs/biscuit-42-grid.png)*
+
+## Read the grid
+
+<p align="center">
+  <a href="docs/grid-guide.png"><img src="docs/grid-guide.png" width="100%" alt="Sidebar close-up. Select a dot to highlight its column in the 30-question grid. Use the arrows beside Q42/42 to compare prompts. Expand Distribution of I,O,R for the token breakdown."></a>
+</p>
+
+The **dots** show the whole 45-question window. The **grid** shows up to 30 questions at a time. In the preview, that’s questions 13–42. Click the first dot to bring questions 1–30 into view.
+
+The red diamond marks Biscuit’s final request: **“Can we roll this back? Sent from my iPaw.”** Expand **Distribution of I,O,R** to see how those 10,000 tokens break down:
+
+| Input | Output | Reasoning | Extra breakfasts |
+|---:|---:|---:|---:|
+| 6,000 (60%) | 2,000 (20%) | 2,000 (20%) | 0 |
+
+[How the scale and token counts work →](docs/token-heatmap.md#read-the-scale)
 
 ## Common questions
 
 <details>
 <summary><strong>Why can a short prompt use so many tokens?</strong></summary>
 
-The model also receives conversation context and tool results. One answer can take several model calls. Token Heatmap adds input, output and reasoning across those steps, including the final response.
+The model also receives conversation history and tool results. One answer can take several model calls. Token Heatmap adds input, output and reasoning across those calls. It skips failed, interrupted and unfinished answers.
 
-Reasoning tokens are included. Cache reads and writes are excluded by default. To include them, set `includeCache: true` in the plugin options in `opencode.json(c)`. Failed, interrupted and unfinished turns are skipped. These are token counts, not billing estimates.
+</details>
+
+<details>
+<summary><strong>Do cache reads and writes count?</strong></summary>
+
+By default, no. Set [<code>includeCache: true</code>](INSTALL.md#install-token-heatmap) to include both. The panel reports token counts, not billing estimates.
+
+</details>
+
+<details>
+<summary><strong>Why do some tiles look taller in my terminal?</strong></summary>
+
+The grid draws two squares in each terminal cell. If your terminal drops the underline or strikethrough, adjacent squares can look like one rectangle. The token total above the prompt still gives the exact count. [Troubleshooting →](INSTALL.md#troubleshooting)
 
 </details>
 

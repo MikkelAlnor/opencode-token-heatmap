@@ -1,4 +1,5 @@
 import { Plugin } from "@opencode/plugin/tui"
+import { TextAttributes } from "@opentui/core"
 import { createMemo, createResource, createSignal, For, Show, onCleanup } from "solid-js"
 import { chartStart, color, history, scale, stack } from "./history.js"
 
@@ -7,13 +8,21 @@ const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumSig
 const axisFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 })
 const sidebarWidth = 38
 const innerWidth = sidebarWidth - 2
-// One colour per terminal row, from the top of the chart to the baseline.
+// Each pair is a full step and a half step blended with the empty tile.
+// Shading the half step keeps the divider glyph in every cell.
 const barColors = [
-  "#ff5656", "#ff714c", "#ff8d41", "#ffa837", "#fdbc36",
-  "#f8c73f", "#f3d347", "#eede50", "#e3e559", "#cae065",
-  "#b0db70", "#97d67b", "#7dd186", "#64cc92", "#4ac79d",
+  "#e64d4d", "#844742", "#e5754d", "#845b42", "#e99f4e", "#826d42",
+  "#cdb14f", "#676b47", "#8ba35e", "#47644e", "#358f71", "#2c5e54",
 ]
+const selectedColors = [
+  "#ff5656", "#914c47", "#ff8256", "#916247", "#ffae56", "#917847",
+  "#efce5c", "#787d50", "#adcb76", "#577b5d", "#4ac79d", "#367a6a",
+]
+const emptyTile = "#222c37"
 const heatRows = barColors.length
+const tilePairs = Array.from({ length: heatRows / 2 }, (_, i) => i * 2)
+// A terminal cell is roughly two squares tall. Draw the middle and bottom seams.
+const seams = TextAttributes.STRIKETHROUGH | TextAttributes.UNDERLINE
 const mixRows = 15
 const tmux = !!process.env.TMUX || process.env.TERM_PROGRAM === "tmux" || process.env.TERM?.startsWith("tmux")
 const tmuxScale = ["#5fd787", "#87d75f", "#d7d75f", "#ffff5f", "#ffff5f", "#ffd75f", "#ffd75f", "#ffd700", "#ffd700", "#ff875f", "#ff5f5f"]
@@ -64,7 +73,6 @@ export default Plugin.define({
             const sqrt = peak > 2.5 * average
             const tokenRow = (value: number) =>
               heatRows - 1 - Math.round((heatRows - 1) * (sqrt ? Math.sqrt(value / max) : value / max))
-            const averageRow = tokenRow(average)
             const barTops = counts.map(tokenRow)
             const tokenColor = (count: number) => heatColor(Math.min(1, count / max))
             const fills = { input: "#5f87ff", output: "#5fffff", reasoning: "#8a8a8a", cache: "#afafaf" }
@@ -104,21 +112,17 @@ export default Plugin.define({
                   }}</For>
                 </box>
               }</For>
-              <box flexDirection="column" marginLeft={leftMargin}>
+              <box flexDirection="column" marginLeft={leftMargin} marginTop={1}>
                 <box flexDirection="row">
-                <box flexDirection="row" width={plotWidth + 2} border borderStyle="rounded" borderColor="#ffffff">
-                  <box flexDirection="column">
-                    <For each={barColors}>{(barColor, row) =>
+                  <box flexDirection="column" width={plotWidth + 2} paddingX={1}>
+                    <For each={tilePairs}>{row =>
                       <box flexDirection="row">
-                        <For each={columns()}>{(index, col) => {
-                          const filled = row() >= barTops[index]
-                          const dash = () => row() === averageRow && col() % 2 === 0
-                          const cell = () => filled && col() > 0 && columns()[col() - 1] !== index ? "▏" : " "
-                          return <text width={1} fg={filled ? "#000000" : "#ffffff"}
-                            bg={filled ? barColor : undefined}
-                            onMouseDown={() => select(index)}>
-                            {dash() ? <u>{cell()}</u> : cell()}
-                          </text>
+                        <For each={columns()}>{index => {
+                          const top = barTops[index]
+                          const shade = Math.max(row, top)
+                          return <text width={1} attributes={seams} fg="#0d141b"
+                            bg={row + 1 < top ? emptyTile : (selected() === index ? selectedColors : barColors)[shade]}
+                            onMouseDown={() => select(index)}>▏</text>
                         }}</For>
                       </box>
                     }</For>
@@ -128,14 +132,13 @@ export default Plugin.define({
                       }</For>
                     </box>
                   </box>
-                </box>
-                <box flexDirection="column" width={axisWidth} marginTop={1}>
+                <box flexDirection="column" width={axisWidth}>
                   <For each={[0, Math.round((heatRows - 1) / 2), heatRows - 1]}>{row => {
                     const bottom = heatRows - 1
                     const fraction = 1 - row / bottom
                     const value = max * (sqrt ? fraction * fraction : fraction)
                     const tick = axisFormat.format(value)
-                    return <text position="absolute" top={row} width={axisWidth} wrapMode="char" fg={context.theme.text.base}>{tick}</text>
+                    return <text position="absolute" top={Math.floor(row / 2)} width={axisWidth} wrapMode="char" fg={context.theme.text.base}>{tick}</text>
                   }}</For>
                 </box>
                 </box>
